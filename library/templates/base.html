@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Склад товарів{% endblock %}</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 760px; padding: 2rem 1rem; color: #202124; }
+        a { color: #1357a6; }
+        .form-control { box-sizing: border-box; display: block; width: 100%; padding: .55rem; margin-top: .35rem; }
+        .field { margin: 1rem 0; }
+        .errorlist { color: #a32121; padding-left: 1.25rem; }
+        .help-text { color: #555; font-size: .9rem; }
+        .messages { padding: .75rem; background: #e7f5e9; }
+        button { padding: .6rem 1rem; cursor: pointer; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border-bottom: 1px solid #ddd; padding: .6rem; text-align: left; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="{% url 'product-list' %}">Склад товарів</a>
+    </header>
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

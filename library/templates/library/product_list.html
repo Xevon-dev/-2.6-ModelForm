@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Склад товарів{% endblock %}
+
+{% block content %}
+    <h1>Склад товарів</h1>
+    <p><a href="{% url 'product-add' %}">Додати товар</a></p>
+    {% if products %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th>Ціна</th>
+                    <th>Кількість</th>
+                    <th>Надійшов</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                    <tr>
+                        <td>{{ product.title }}</td>
+                        <td>{{ product.price }} грн</td>
+                        <td>{{ product.quantity }}</td>
+                        <td>{{ product.received_date }}</td>
+                        <td><a href="{% url 'product-edit' product.pk %}">Редагувати</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Поки що товарів немає.</p>
+    {% endif %}
+{% endblock %}
